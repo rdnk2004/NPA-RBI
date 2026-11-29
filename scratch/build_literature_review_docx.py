@@ -195,7 +195,7 @@ def build_condensed_literature_review_docx():
         "In empirical modeling, non-performing loans exhibit powerful structural persistence: unresolved bad debts remain on institutional balance sheets across multiple provisioning cycles. In econometric specifications with small time horizons (T) relative to cross-sectional units (N), static panel estimators and standard within-groups demeaning suffer from severe Nickell bias. In their foundational contribution, Arellano and Bond (1991) [5] (The Review of Economic Studies, Top-5 Economics, Scopus Q1, WoS) derived the first-difference Generalized Method of Moments (Difference GMM) estimator and generalized the Anderson-Hsiao instrumental-variable first-difference logic. By first-differencing the regression equation to eliminate unobserved bank-specific fixed effects and instrumenting endogenous lagged differences with historical level lags (s >= 2), they established consistent parameter estimation alongside robust specification tests."
     )
     add_body(
-        "However, when autoregressive persistence approaches unity (alpha > 0.80), lagged levels become weak instruments for first-differences, causing severe finite-sample downward bias. To resolve this weak-instrument pathology, Blundell and Bond (1998) [6] (Journal of Econometrics, Top Field Econometrics, Scopus Q1, WoS) formulated the System GMM estimator, combining moment conditions for first-differenced equations with level moment conditions instrumented by lagged first-differences to improve finite-sample efficiency. Louzis, Vouldis, and Metaxas (2012) [10] (Journal of Banking & Finance, Scopus Q1, WoS) and Messai and Jouini (2013) [9] (International Journal of Economics and Financial Issues, Scopus) applied these dynamic estimators across European banking panels, showing that asset quality exhibits substantial persistence (0.70–0.85) driven jointly by macroeconomic downturns and microeconomic management inefficiencies (cost-to-income and ROA)."
+        "However, when autoregressive persistence approaches unity (alpha > 0.80), lagged levels become weak instruments for first-differences, causing severe finite-sample downward bias. To resolve this weak-instrument pathology, Blundell and Bond (1998) [6] (Journal of Econometrics, Top Field Econometrics, Scopus Q1, WoS) formulated the System GMM estimator, combining moment conditions for first-differenced equations with level moment conditions instrumented by lagged first-differences to improve finite-sample efficiency. Louzis, Vouldis, and Metaxas (2012) [10] (Journal of Banking & Finance, Scopus Q1, WoS, studying Greek banks) and Messai and Jouini (2013) [9] (International Journal of Economics and Financial Issues, Scopus, studying Italian, Greek, and Spanish banks) applied panel estimators to bank-level data, showing that problem loans are jointly associated with macroeconomic downturns (GDP deceleration, interest rate changes) and bank-level profitability/efficiency (ROA and cost-to-income)."
     )
 
     # Theme B
@@ -213,7 +213,7 @@ def build_condensed_literature_review_docx():
     # Theme C
     add_h2("C. Machine Learning Early Warning Architectures, Gradient Boosting, and Game-Theoretic Explainability")
     add_body(
-        "While econometric models provide structural causality, machine learning architectures offer flexible non-linear pattern recognition. However, empirical assessments demand rigorous validation discipline. Beutel, List, and von Schweinitz (2019) [8] (Journal of Financial Stability, Elsevier, Scopus Q1, WoS) evaluated early warning models across European economies and observed that standard logit specifications frequently outperform or match machine learning models out-of-sample due to overfitting in small macroeconomic crisis samples. In the Indian banking context, Mishra, Jain, and Abid (2021) [11] (International Journal of Finance & Economics, Wiley, Scopus Q1, WoS) investigated NPA determinants using dynamic panel data models, proving that asset quality exhibits heavy autoregressive persistence and is strongly influenced by bank size, loan growth, and macroeconomic cycles."
+        "While econometric models provide structural identification, machine learning architectures offer flexible non-linear pattern recognition. However, empirical assessments demand rigorous validation discipline. Beutel, List, and von Schweinitz (2019) [8] (Journal of Financial Stability, Elsevier, Scopus Q1, WoS) evaluated early warning models across 15 advanced economies and found that machine-learning methods attain high in-sample fit but are outperformed by a simple logit model in recursive out-of-sample evaluation. In the Indian banking context, Mishra, Jain, and Abid (2021) [11] (International Journal of Finance & Economics, Wiley, Scopus Q1, WoS) investigated NPA determinants using dynamic panel data models, finding that asset quality exhibits substantial autoregressive persistence and covaries with bank size, loan growth, and macroeconomic cycles."
     )
     add_body(
         "To maximize non-linear predictive capacity in structured tabular panel data while controlling tree complexity, Chen and Guestrin (2016) [12] (Proc. 22nd ACM SIGKDD, Core A*, over 35,000 citations) developed Extreme Gradient Boosting (XGBoost). XGBoost minimizes a regularized second-order Taylor expansion objective function, utilizing explicit tree complexity penalties (L1 and L2 leaf weight regularization) and column subsampling to prevent overfitting in correlated tabular structures."
@@ -265,7 +265,7 @@ def build_condensed_literature_review_docx():
 
     add_bullet(
         "1. Dual-Engine Identification (Dynamic Panel + Anderson-Hsiao FD-IV): ",
-        "We pair Dynamic Fixed Effects (alpha = 0.519, p < 0.001) with Anderson-Hsiao First-Difference IV estimation (alpha = 0.938, p = 0.003) to eliminate Nickell bias, establishing that Return on Assets (ROA: -1.780 / -0.993, p < 0.001) and Provision Coverage Ratio (PCR: -0.105 / -0.060, p < 0.05) robustly precede asset deterioration."
+        "We pair Dynamic Fixed Effects (alpha = 0.519, p < 0.001) with Anderson-Hsiao First-Difference IV estimation (alpha = 0.938, p = 0.003) to bracket asset-quality persistence (roughly 0.5 to 0.9) free of downward Nickell bias, finding that Return on Assets (ROA: -1.780 / -0.993, p < 0.001) and Provision Coverage Ratio (PCR: -0.105 / -0.060, p < 0.05) robustly precede lower NPAs, whereas lagged credit growth shows no robust linear causal effect."
     )
 
     add_bullet(
@@ -274,18 +274,18 @@ def build_condensed_literature_review_docx():
     )
 
     add_bullet(
-        "3. Strict Zero-Leakage Out-of-Time Temporal Validation: ",
-        "Our models are trained exclusively up to FY2021 (n = 493) and evaluated out-of-time on FY2022–FY2024 (n = 156 across 87 entities, containing 22 PCA-proxy breach events). This completely eliminates temporal lookahead bias and establishes honest empirical expectations."
+        "3. Strict Zero-Leakage Out-of-Time & Expanding-Window Validation: ",
+        "Models are trained up to FY2021 (n = 493) and evaluated out-of-time on FY2022–FY2024 (n = 156 across 87 entities, 22 breach events), supplemented by an eight-year rolling-origin expanding-window check (FY2017–FY2024) and 30-seed stability testing (AUC 0.72 +/- 0.01)."
     )
 
     add_bullet(
         "4. Honest Naive Persistence Benchmarking Across Continuous and Classification Regimes: ",
-        "We demonstrate transparently that naive persistence (GNPA_t) outperforms OLS, Fixed Effects, Random Forest, and XGBoost on both continuous error (MAE 1.74%, RMSE 3.41%) and matches full-information XGBoost on PCA classification (ROC-AUC 0.916 vs. 0.907, p = 0.424). Isolating pure covariate signals (excluding GNPA_t) yields XGBoost ROC-AUC 0.710 [95% CI: 0.576, 0.822]."
+        "We demonstrate transparently that naive persistence (GNPA_t) outperforms OLS, Fixed Effects, Random Forest, and XGBoost on both continuous error (MAE 1.74%, RMSE 3.41%) and is statistically indistinguishable from full-information XGBoost on PCA classification (ROC-AUC 0.916 vs. 0.907, p = 0.424). Only when GNPA_t is withheld does covariate-only XGBoost reach ROC-AUC 0.710 [95% CI: 0.576, 0.822]."
     )
 
     add_bullet(
         "5. TreeSHAP Game-Theoretic Explainability Converging with Econometrics: ",
-        "Embedding polynomial-time TreeSHAP decomposes covariate predictions into exact additive contributions, establishing that operational profitability (ROA, mean |SHAP| = 1.125 pp) and lagged credit expansion (0.413 pp) are the primary leading distress indicators."
+        "Embedding polynomial-time TreeSHAP decomposes covariate predictions into additive contributions, indicating that operational profitability (ROA, mean |SHAP| = 1.125 pp) and lagged credit growth (0.413 pp) are the primary predictive reliance features, while carefully distinguishing predictive attribution from causal evidence."
     )
 
     add_bullet(
