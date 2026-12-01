@@ -1,0 +1,210 @@
+table pbi_bank_panel
+	lineageTag: 18ac11ac-eb43-42f7-a4d1-73300013b5b9
+
+	column 'year'
+		dataType: double
+		lineageTag: aa792415-a96f-4a3a-b321-a745c573de2f
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'year_label'
+		dataType: double
+		lineageTag: 68611170-3d2b-4161-857a-717d72b01660
+		summarizeBy: sum
+		sourceColumn: year_label
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'bank_clean'
+		dataType: string
+		lineageTag: bd4a590f-51cc-421f-b0e4-6e029cc8668f
+		summarizeBy: none
+		sourceColumn: bank_clean
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'bank_group'
+		dataType: string
+		lineageTag: 6e002155-7f3b-4ea7-bc0c-e25c068b3adf
+		summarizeBy: none
+		sourceColumn: bank_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'gnpa_ratio'
+		dataType: double
+		lineageTag: e2b54148-1ba2-4d4a-abef-ed7bfb14ba91
+		summarizeBy: sum
+		sourceColumn: gnpa_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'gnpa_next1yr'
+		dataType: double
+		lineageTag: 2aaadc46-b971-40ec-ad1b-0ba1da4e0839
+		summarizeBy: sum
+		sourceColumn: gnpa_next1yr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'roa'
+		dataType: double
+		lineageTag: 6e52d323-2e6c-461b-a662-846138c01713
+		summarizeBy: sum
+		sourceColumn: roa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'pcr'
+		dataType: double
+		lineageTag: 1ed09cdb-3422-42ff-88da-b90ddcd8c5b9
+		summarizeBy: sum
+		sourceColumn: pcr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cd_ratio'
+		dataType: double
+		lineageTag: caec279a-6955-4700-9696-bfefe4de1beb
+		summarizeBy: sum
+		sourceColumn: cd_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'crar'
+		dataType: double
+		lineageTag: 0272df14-e31d-45f8-bcdc-09dc70ff28b8
+		summarizeBy: sum
+		sourceColumn: crar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'tier1_ratio'
+		dataType: double
+		lineageTag: c6d9c71d-ca9c-43a6-b5dd-af7506df4a08
+		summarizeBy: sum
+		sourceColumn: tier1_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'credit_growth'
+		dataType: double
+		lineageTag: 755b546e-7fe5-4baa-999b-31ac2f94b17b
+		summarizeBy: sum
+		sourceColumn: credit_growth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'gdp_growth'
+		dataType: double
+		lineageTag: 343c3e81-414d-48d8-a90c-56dd1c2d9602
+		summarizeBy: sum
+		sourceColumn: gdp_growth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'repo_rate'
+		dataType: double
+		lineageTag: a2509ba9-18d5-4bb3-8cce-5cb867250ee7
+		summarizeBy: sum
+		sourceColumn: repo_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cpi_avg'
+		dataType: double
+		lineageTag: f673b61a-e343-486a-af9d-c704f665cb01
+		summarizeBy: sum
+		sourceColumn: cpi_avg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'is_pca_breach'
+		dataType: double
+		lineageTag: 34efd6e6-c20a-4b43-9b88-778404c37e83
+		summarizeBy: none
+		sourceColumn: is_pca_breach
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'risk_band'
+		dataType: string
+		lineageTag: 222cbc9f-f9fc-4617-902b-25587f68781d
+		summarizeBy: none
+		sourceColumn: risk_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_model_ready'
+		dataType: string
+		lineageTag: d1f2bc8f-57e9-4583-81f4-21abd85d1cda
+		summarizeBy: none
+		sourceColumn: is_model_ready
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Avg GNPA (%)' = ROUND(AVERAGE('pbi_bank_panel'[gnpa_ratio]), 2)
+		formatString: 0.00
+		lineageTag: d0761905-37fe-4257-bab0-24320121e6f3
+
+	measure 'Avg ROA (%)' = ROUND(AVERAGE('pbi_bank_panel'[roa]), 2)
+		formatString: 0.00
+		lineageTag: e6d57df8-0db2-48bc-b030-1c841df6a4f3
+
+	measure 'Avg PCR (%)' = ROUND(AVERAGE('pbi_bank_panel'[pcr]), 1)
+		formatString: 0.0
+		lineageTag: fc625dfc-dc15-4cc7-9aa5-25745e0c979e
+
+	measure 'PCA Proxy Breaches' = SUM('pbi_bank_panel'[is_pca_breach])
+		formatString: #,##0
+		lineageTag: 518f8398-8592-47da-a234-d087425df1d8
+
+	measure 'Entities Tracked' = DISTINCTCOUNT('pbi_bank_panel'[bank_clean])
+		formatString: #,##0
+		lineageTag: 7c2c92a6-9186-42e7-ba9c-84d27a7548bc
+
+	partition pbi_bank_panel = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("D:\AI-ML Projects\NPA\powerbi\data\pbi_bank_panel.csv"),[Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","NA",null,Replacer.ReplaceValue,{"year", "year_label", "bank_clean", "bank_group", "gnpa_ratio", "gnpa_next1yr", "roa", "pcr", "cd_ratio", "crar", "tier1_ratio", "credit_growth", "gdp_growth", "repo_rate", "cpi_avg", "is_pca_breach", "risk_band", "is_model_ready"}),
+					#"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{  {"year", type number}, {"year_label", type number}, {"bank_clean", type text}, {"bank_group", type text}, {"gnpa_ratio", type number}, {"gnpa_next1yr", type number}, {"roa", type number}, {"pcr", type number}, {"cd_ratio", type number}, {"crar", type number}, {"tier1_ratio", type number}, {"credit_growth", type number}, {"gdp_growth", type number}, {"repo_rate", type number}, {"cpi_avg", type number}, {"is_pca_breach", type number}, {"risk_band", type text}, {"is_model_ready", type text}   })
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

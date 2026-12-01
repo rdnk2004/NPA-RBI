@@ -1,0 +1,240 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "p1_table_banks",
+  "position": {
+    "x": 548,
+    "y": 442,
+    "z": 6000,
+    "height": 262,
+    "width": 716,
+    "tabOrder": -1001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "objects": {
+      "columnWidth": [],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'A table'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bank-Level Prudential Surveillance Ledger (Sort by GNPA % or Filter Sector)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_bank_panel"
+                    }
+                  },
+                  "Property": "bank_clean"
+                }
+              },
+              "queryRef": "pbi_bank_panel.bank_clean",
+              "nativeQueryRef": "bank_clean"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_bank_panel"
+                    }
+                  },
+                  "Property": "bank_group"
+                }
+              },
+              "queryRef": "pbi_bank_panel.bank_group",
+              "nativeQueryRef": "bank_group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_bank_panel"
+                    }
+                  },
+                  "Property": "year_label"
+                }
+              },
+              "queryRef": "pbi_bank_panel.year_label",
+              "nativeQueryRef": "year_label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_bank_panel"
+                    }
+                  },
+                  "Property": "gnpa_ratio"
+                }
+              },
+              "queryRef": "pbi_bank_panel.gnpa_ratio",
+              "nativeQueryRef": "gnpa_ratio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_bank_panel"
+                    }
+                  },
+                  "Property": "roa"
+                }
+              },
+              "queryRef": "pbi_bank_panel.roa",
+              "nativeQueryRef": "roa"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_bank_panel"
+                    }
+                  },
+                  "Property": "pcr"
+                }
+              },
+              "queryRef": "pbi_bank_panel.pcr",
+              "nativeQueryRef": "pcr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_bank_panel"
+                    }
+                  },
+                  "Property": "crar"
+                }
+              },
+              "queryRef": "pbi_bank_panel.crar",
+              "nativeQueryRef": "crar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_bank_panel"
+                    }
+                  },
+                  "Property": "risk_band"
+                }
+              },
+              "queryRef": "pbi_bank_panel.risk_band",
+              "nativeQueryRef": "risk_band"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

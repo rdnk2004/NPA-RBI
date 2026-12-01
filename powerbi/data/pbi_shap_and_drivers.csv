@@ -1,0 +1,8 @@
+feature_key,feature_name,tier1_bank_shap_pp,tier2_macro_shap_pp,dynamic_fe_coef,fd_iv_coef
+roa,Return on Assets (ROA),1.125,1.454,-1.78,-0.993
+credit_growth_lag2,Credit Growth (t-2),0.413,0.097,0.011,0.021
+gdp_growth,GDP Growth (%),0.404,0.062,0.112,0.035
+pcr,Provision Coverage (PCR),0.316,0.709,-0.105,-0.06
+cd_ratio,Credit-Deposit Ratio,0.254,0.0,-0.062,-0.002
+repo_rate,Policy Repo Rate (%),0.075,0.077,-0.517,-0.375
+cpi_avg,CPI Inflation (%),0.032,0.148,0.0,0.0

@@ -1,0 +1,86 @@
+table pbi_shap_and_drivers
+	lineageTag: 52a97da0-cbbc-46b1-80df-07367ad3fa6d
+
+	column 'feature_key'
+		dataType: string
+		lineageTag: 4d0711c9-b26e-42f6-867a-da5b71b1c1f0
+		summarizeBy: none
+		sourceColumn: feature_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'feature_name'
+		dataType: string
+		lineageTag: b6d813da-44dc-4bb1-9653-36ed64225c2c
+		summarizeBy: none
+		sourceColumn: feature_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'tier1_bank_shap_pp'
+		dataType: double
+		lineageTag: 4654e1f8-841d-4076-aa42-d6b8739b97c1
+		summarizeBy: sum
+		sourceColumn: tier1_bank_shap_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'tier2_macro_shap_pp'
+		dataType: double
+		lineageTag: 0fd82663-08c8-45a1-841c-ec71f31e4bc5
+		summarizeBy: sum
+		sourceColumn: tier2_macro_shap_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'dynamic_fe_coef'
+		dataType: double
+		lineageTag: 840c687d-307b-40a5-b619-b031e4ef0a2d
+		summarizeBy: sum
+		sourceColumn: dynamic_fe_coef
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'fd_iv_coef'
+		dataType: double
+		lineageTag: 45b07959-2cc6-45ca-b802-b2b3f374df4c
+		summarizeBy: sum
+		sourceColumn: fd_iv_coef
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bank-Level SHAP (pp)' = ROUND(AVERAGE('pbi_shap_and_drivers'[tier1_bank_shap_pp]), 3)
+		formatString: 0.000
+		lineageTag: 77f70820-2046-4184-8343-17f40bcf378d
+
+	measure 'Macro-Group SHAP (pp)' = ROUND(AVERAGE('pbi_shap_and_drivers'[tier2_macro_shap_pp]), 3)
+		formatString: 0.000
+		lineageTag: adad3a31-0952-40f4-a16c-9a9268f46dea
+
+	measure 'Top Driver: ROA SHAP (pp)' = 1.125
+		formatString: 0.000
+		lineageTag: fd3ac532-35af-4891-9646-a0ec840445e5
+
+	partition pbi_shap_and_drivers = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("D:\AI-ML Projects\NPA\powerbi\data\pbi_shap_and_drivers.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","NA",null,Replacer.ReplaceValue,{"feature_key", "feature_name", "tier1_bank_shap_pp", "tier2_macro_shap_pp", "dynamic_fe_coef", "fd_iv_coef"}),
+					#"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{  {"feature_key", type text}, {"feature_name", type text}, {"tier1_bank_shap_pp", type number}, {"tier2_macro_shap_pp", type number}, {"dynamic_fe_coef", type number}, {"fd_iv_coef", type number}   })
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
