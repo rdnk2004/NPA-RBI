@@ -164,7 +164,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Expanding-Window Robustness Check: Yearly ROC-AUC (FY2017\u2013FY2024)'"
+                  "Value": "'Expanding-Window Robustness Check: Yearly ROC-AUC (FY2017–FY2024)'"
                 }
               }
             },

@@ -145,7 +145,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Out-of-Time PCA Classification ROC-AUC (FY2022\u20132024, N=156)'"
+                  "Value": "'Out-of-Time PCA Classification ROC-AUC (FY2022–2024, N=156)'"
                 }
               }
             },

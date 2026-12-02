@@ -1,7 +1,11 @@
 table pbi_rolling_auc
 	lineageTag: ab5841de-93ad-45c9-aa72-c2cf791d12a3
 
-	column 'test_year'
+	measure 'Rolling ROC-AUC' = ROUND(AVERAGE('pbi_rolling_auc'[roc_auc]), 3)
+		formatString: 0.000
+		lineageTag: f04c1081-da73-4aab-8414-eb2728404a4e
+
+	column test_year
 		dataType: double
 		lineageTag: 56175878-b8d3-4d48-a72b-30424d748ef9
 		summarizeBy: none
@@ -11,7 +15,7 @@ table pbi_rolling_auc
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column 'year_label'
+	column year_label
 		dataType: double
 		lineageTag: 8c589e96-fe40-4729-b818-652cb6ddf514
 		summarizeBy: sum
@@ -21,7 +25,7 @@ table pbi_rolling_auc
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column 'n_test'
+	column n_test
 		dataType: double
 		lineageTag: cd04949c-e9cf-4a7b-a635-a2c6a9a859e6
 		summarizeBy: none
@@ -31,7 +35,7 @@ table pbi_rolling_auc
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column 'breaches'
+	column breaches
 		dataType: double
 		lineageTag: f2f7ddc5-1d06-46e5-8950-3cdd89b46da9
 		summarizeBy: none
@@ -41,7 +45,7 @@ table pbi_rolling_auc
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column 'model_label'
+	column model_label
 		dataType: string
 		lineageTag: 8a67d223-d0cf-466c-8fb6-60c3281c53f9
 		summarizeBy: none
@@ -49,7 +53,7 @@ table pbi_rolling_auc
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'roc_auc'
+	column roc_auc
 		dataType: double
 		lineageTag: fab3428e-8c3f-4108-a91e-dd67fcd8c2ae
 		summarizeBy: sum
@@ -58,10 +62,6 @@ table pbi_rolling_auc
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Rolling ROC-AUC' = ROUND(AVERAGE('pbi_rolling_auc'[roc_auc]), 3)
-		formatString: 0.000
-		lineageTag: f04c1081-da73-4aab-8414-eb2728404a4e
 
 	partition pbi_rolling_auc = m
 		mode: import

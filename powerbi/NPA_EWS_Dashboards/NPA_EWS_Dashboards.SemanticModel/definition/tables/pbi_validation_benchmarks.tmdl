@@ -1,122 +1,6 @@
 table pbi_validation_benchmarks
 	lineageTag: 3562f090-9ad9-41aa-988c-3253202299f6
 
-	column 'model_name'
-		dataType: string
-		lineageTag: c4ee1a52-5cf1-42bd-93a8-af586b4fa4df
-		summarizeBy: none
-		sourceColumn: model_name
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'regime'
-		dataType: string
-		lineageTag: 196246bc-eb7f-4bbe-b4df-c36d5a29b9e4
-		summarizeBy: none
-		sourceColumn: regime
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'mae_pct'
-		dataType: double
-		lineageTag: 0f579f86-2dc9-44bc-afe9-c27b61dba5d2
-		summarizeBy: sum
-		sourceColumn: mae_pct
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'rmse_pct'
-		dataType: double
-		lineageTag: 4d3a0be2-aca0-415d-a87d-d1f5de9c5d6c
-		summarizeBy: sum
-		sourceColumn: rmse_pct
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'roc_auc'
-		dataType: double
-		lineageTag: d540b03a-b720-4def-8811-2043a4c465cb
-		summarizeBy: sum
-		sourceColumn: roc_auc
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'auc_ci_low'
-		dataType: double
-		lineageTag: ce4d7069-3c67-4949-bd88-e246dc2605be
-		summarizeBy: sum
-		sourceColumn: auc_ci_low
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'auc_ci_high'
-		dataType: double
-		lineageTag: d671df21-666d-4870-9527-9c7ceef10e84
-		summarizeBy: sum
-		sourceColumn: auc_ci_high
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'accuracy_pct'
-		dataType: double
-		lineageTag: 6e1c7384-0646-4cf7-b97a-8234cb30b3f6
-		summarizeBy: sum
-		sourceColumn: accuracy_pct
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'precision_pct'
-		dataType: double
-		lineageTag: 83842ce8-08e1-46f6-8b12-f5d53c66819e
-		summarizeBy: sum
-		sourceColumn: precision_pct
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'recall_pct'
-		dataType: double
-		lineageTag: 4b62d516-1608-4c71-98a1-e5585df47ac6
-		summarizeBy: sum
-		sourceColumn: recall_pct
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'f1_score'
-		dataType: double
-		lineageTag: 4a901838-ef2a-4e45-880a-367bacac45fa
-		summarizeBy: sum
-		sourceColumn: f1_score
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'sort_order'
-		dataType: double
-		lineageTag: bb4114ea-47d3-41b2-8fe3-61f7628f79f4
-		summarizeBy: none
-		sourceColumn: sort_order
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Out-of-Time ROC-AUC' = ROUND(AVERAGE('pbi_validation_benchmarks'[roc_auc]), 3)
 		formatString: 0.000
 		lineageTag: 9fd47266-6ec3-4794-9e49-0fe2185e353f
@@ -144,6 +28,122 @@ table pbi_validation_benchmarks
 	measure 'XGBoost Covariate AUC' = 0.710
 		formatString: 0.000
 		lineageTag: d8592907-fd1d-47df-95b4-cddd3cd70ed0
+
+	column model_name
+		dataType: string
+		lineageTag: c4ee1a52-5cf1-42bd-93a8-af586b4fa4df
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column regime
+		dataType: string
+		lineageTag: 196246bc-eb7f-4bbe-b4df-c36d5a29b9e4
+		summarizeBy: none
+		sourceColumn: regime
+
+		annotation SummarizationSetBy = Automatic
+
+	column mae_pct
+		dataType: double
+		lineageTag: 0f579f86-2dc9-44bc-afe9-c27b61dba5d2
+		summarizeBy: sum
+		sourceColumn: mae_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rmse_pct
+		dataType: double
+		lineageTag: 4d3a0be2-aca0-415d-a87d-d1f5de9c5d6c
+		summarizeBy: sum
+		sourceColumn: rmse_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column roc_auc
+		dataType: double
+		lineageTag: d540b03a-b720-4def-8811-2043a4c465cb
+		summarizeBy: sum
+		sourceColumn: roc_auc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column auc_ci_low
+		dataType: double
+		lineageTag: ce4d7069-3c67-4949-bd88-e246dc2605be
+		summarizeBy: sum
+		sourceColumn: auc_ci_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column auc_ci_high
+		dataType: double
+		lineageTag: d671df21-666d-4870-9527-9c7ceef10e84
+		summarizeBy: sum
+		sourceColumn: auc_ci_high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accuracy_pct
+		dataType: double
+		lineageTag: 6e1c7384-0646-4cf7-b97a-8234cb30b3f6
+		summarizeBy: sum
+		sourceColumn: accuracy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precision_pct
+		dataType: double
+		lineageTag: 83842ce8-08e1-46f6-8b12-f5d53c66819e
+		summarizeBy: sum
+		sourceColumn: precision_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recall_pct
+		dataType: double
+		lineageTag: 4b62d516-1608-4c71-98a1-e5585df47ac6
+		summarizeBy: sum
+		sourceColumn: recall_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column f1_score
+		dataType: double
+		lineageTag: 4a901838-ef2a-4e45-880a-367bacac45fa
+		summarizeBy: sum
+		sourceColumn: f1_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sort_order
+		dataType: double
+		lineageTag: bb4114ea-47d3-41b2-8fe3-61f7628f79f4
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition pbi_validation_benchmarks = m
 		mode: import

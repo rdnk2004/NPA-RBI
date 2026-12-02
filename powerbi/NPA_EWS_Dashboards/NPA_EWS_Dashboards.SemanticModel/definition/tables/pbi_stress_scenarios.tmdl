@@ -1,118 +1,6 @@
 table pbi_stress_scenarios
 	lineageTag: b4b9a184-2145-4b96-bcca-4a98179027ca
 
-	column 'bank_group'
-		dataType: string
-		lineageTag: 53e1f7bb-d5f6-4276-939d-da591147bf90
-		summarizeBy: none
-		sourceColumn: bank_group
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'group_confidence'
-		dataType: string
-		lineageTag: 0d85fba0-c04e-4463-937f-fed5fd67a0a1
-		summarizeBy: none
-		sourceColumn: group_confidence
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'scenario'
-		dataType: string
-		lineageTag: 921c1f4f-afa2-4c69-b40b-c143e738560f
-		summarizeBy: none
-		sourceColumn: scenario
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'scenario_order'
-		dataType: double
-		lineageTag: d278c30b-7193-423d-b9b7-776eb08df90d
-		summarizeBy: none
-		sourceColumn: scenario_order
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'baseline_gnpa'
-		dataType: double
-		lineageTag: 2773eb5a-ac65-44c3-83da-00de6d9696b5
-		summarizeBy: sum
-		sourceColumn: baseline_gnpa
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'projected_gnpa'
-		dataType: double
-		lineageTag: d01c2768-adb1-4256-8fab-66b263182a40
-		summarizeBy: sum
-		sourceColumn: projected_gnpa
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'delta_pp'
-		dataType: double
-		lineageTag: b46285b3-75f1-4368-96e5-211f3b9244f1
-		summarizeBy: sum
-		sourceColumn: delta_pp
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'ci90_lower'
-		dataType: double
-		lineageTag: 050ab64d-6a78-4372-a84b-4edd614a3015
-		summarizeBy: sum
-		sourceColumn: ci90_lower
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'ci90_upper'
-		dataType: double
-		lineageTag: 2c8f8d5d-9772-49ab-82c8-443e414b8c44
-		summarizeBy: sum
-		sourceColumn: ci90_upper
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'breach_prob_pct'
-		dataType: double
-		lineageTag: ed439e9f-ee91-4a86-96cc-9cc7f36ffd21
-		summarizeBy: sum
-		sourceColumn: breach_prob_pct
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'sample_obs'
-		dataType: double
-		lineageTag: f8630c3c-9cb2-4b5c-b36c-10881d5312c8
-		summarizeBy: none
-		sourceColumn: sample_obs
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'data_confidence'
-		dataType: string
-		lineageTag: 11308a6a-6f5f-4e38-943d-1a711c956a0f
-		summarizeBy: none
-		sourceColumn: data_confidence
-
-		annotation SummarizationSetBy = Automatic
-
 	measure 'Projected GNPA (%)' = ROUND(AVERAGE('pbi_stress_scenarios'[projected_gnpa]), 2)
 		formatString: 0.00
 		lineageTag: 0bb8c781-9a67-4a87-9308-89e347d3881b
@@ -132,6 +20,118 @@ table pbi_stress_scenarios
 	measure 'PSB Breach Prob (%)' = 80.7
 		formatString: 0.0
 		lineageTag: d28be642-a873-41a8-b3b7-af34712963ad
+
+	column bank_group
+		dataType: string
+		lineageTag: 53e1f7bb-d5f6-4276-939d-da591147bf90
+		summarizeBy: none
+		sourceColumn: bank_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_confidence
+		dataType: string
+		lineageTag: 0d85fba0-c04e-4463-937f-fed5fd67a0a1
+		summarizeBy: none
+		sourceColumn: group_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario
+		dataType: string
+		lineageTag: 921c1f4f-afa2-4c69-b40b-c143e738560f
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario_order
+		dataType: double
+		lineageTag: d278c30b-7193-423d-b9b7-776eb08df90d
+		summarizeBy: none
+		sourceColumn: scenario_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column baseline_gnpa
+		dataType: double
+		lineageTag: 2773eb5a-ac65-44c3-83da-00de6d9696b5
+		summarizeBy: sum
+		sourceColumn: baseline_gnpa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column projected_gnpa
+		dataType: double
+		lineageTag: d01c2768-adb1-4256-8fab-66b263182a40
+		summarizeBy: sum
+		sourceColumn: projected_gnpa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delta_pp
+		dataType: double
+		lineageTag: b46285b3-75f1-4368-96e5-211f3b9244f1
+		summarizeBy: sum
+		sourceColumn: delta_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci90_lower
+		dataType: double
+		lineageTag: 050ab64d-6a78-4372-a84b-4edd614a3015
+		summarizeBy: sum
+		sourceColumn: ci90_lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci90_upper
+		dataType: double
+		lineageTag: 2c8f8d5d-9772-49ab-82c8-443e414b8c44
+		summarizeBy: sum
+		sourceColumn: ci90_upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column breach_prob_pct
+		dataType: double
+		lineageTag: ed439e9f-ee91-4a86-96cc-9cc7f36ffd21
+		summarizeBy: sum
+		sourceColumn: breach_prob_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sample_obs
+		dataType: double
+		lineageTag: f8630c3c-9cb2-4b5c-b36c-10881d5312c8
+		summarizeBy: none
+		sourceColumn: sample_obs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_confidence
+		dataType: string
+		lineageTag: 11308a6a-6f5f-4e38-943d-1a711c956a0f
+		summarizeBy: none
+		sourceColumn: data_confidence
+
+		annotation SummarizationSetBy = Automatic
 
 	partition pbi_stress_scenarios = m
 		mode: import
