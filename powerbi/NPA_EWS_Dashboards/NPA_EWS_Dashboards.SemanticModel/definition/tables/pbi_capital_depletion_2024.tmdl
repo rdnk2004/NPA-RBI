@@ -1,0 +1,130 @@
+table pbi_capital_depletion_2024
+	lineageTag: 8178c49a-273f-4116-813d-43a6a234dd58
+
+	measure 'Baseline CRAR (%)' = ROUND(AVERAGE('pbi_capital_depletion_2024'[base_crar]), 2)
+		formatString: 0.00
+		lineageTag: e6de5835-b005-4428-be01-8e26b9ce37f9
+
+	measure 'Post-Shock CRAR (%)' = ROUND(AVERAGE('pbi_capital_depletion_2024'[stressed_crar]), 2)
+		formatString: 0.00
+		lineageTag: facf35be-2e40-49fc-bc6a-c4e05ac551f1
+
+	measure 'CRAR Drop (pp)' = ROUND(AVERAGE('pbi_capital_depletion_2024'[crar_drop_pp]), 2)
+		formatString: 0.00
+		lineageTag: cbc87ef4-3b0a-4d7a-aa5c-7cf388a471d7
+
+	measure 'Banks < 9% CRAR' = SUM('pbi_capital_depletion_2024'[breach_9pct_crar])
+		formatString: #,##0
+		lineageTag: b3dbec27-b168-44da-beb9-16346b7ee3e8
+
+	column bank_clean
+		dataType: string
+		lineageTag: 6a7e34b6-4d97-4ec4-a695-e24e3cff0cf9
+		summarizeBy: none
+		sourceColumn: bank_clean
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_group
+		dataType: string
+		lineageTag: 01e2066a-5e7b-48f9-9f03-63cbdca2a683
+		summarizeBy: none
+		sourceColumn: bank_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_adv_cr
+		dataType: double
+		lineageTag: a9902aa9-ffca-45ce-9847-3606d83c3177
+		summarizeBy: sum
+		sourceColumn: gross_adv_cr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column base_gnpa
+		dataType: double
+		lineageTag: f0379668-f452-4375-8889-e52e15250c9f
+		summarizeBy: sum
+		sourceColumn: base_gnpa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stressed_gnpa
+		dataType: double
+		lineageTag: a8375837-baed-40d2-883a-8db02387cb65
+		summarizeBy: sum
+		sourceColumn: stressed_gnpa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column base_crar
+		dataType: double
+		lineageTag: cb8a4f1e-b370-43c0-b996-6db2aee512f5
+		summarizeBy: sum
+		sourceColumn: base_crar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stressed_crar
+		dataType: double
+		lineageTag: 4d30e958-bdbe-4251-9987-4abe1b433e1b
+		summarizeBy: sum
+		sourceColumn: stressed_crar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column crar_drop_pp
+		dataType: double
+		lineageTag: 99cd5253-a19e-400a-80ff-6752c72b1367
+		summarizeBy: sum
+		sourceColumn: crar_drop_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delta_provisions_cr
+		dataType: double
+		lineageTag: 34d70568-28be-4e34-baa6-e1d008f23e32
+		summarizeBy: sum
+		sourceColumn: delta_provisions_cr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column breach_9pct_crar
+		dataType: double
+		lineageTag: 03dfee7b-9f52-4eed-a9e3-fd8aa627eddb
+		summarizeBy: none
+		sourceColumn: breach_9pct_crar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition pbi_capital_depletion_2024 = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("D:\AI-ML Projects\NPA\powerbi\data\pbi_capital_depletion_2024.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","NA",null,Replacer.ReplaceValue,{"bank_clean", "bank_group", "gross_adv_cr", "base_gnpa", "stressed_gnpa", "base_crar", "stressed_crar", "crar_drop_pp", "delta_provisions_cr", "breach_9pct_crar"}),
+					#"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{  {"bank_clean", type text}, {"bank_group", type text}, {"gross_adv_cr", type number}, {"base_gnpa", type number}, {"stressed_gnpa", type number}, {"base_crar", type number}, {"stressed_crar", type number}, {"crar_drop_pp", type number}, {"delta_provisions_cr", type number}, {"breach_9pct_crar", type number}   })
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

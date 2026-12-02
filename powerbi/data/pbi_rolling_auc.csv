@@ -1,0 +1,33 @@
+test_year,year_label,n_test,breaches,model_label,roc_auc
+2017,2017,57,35,Naive Classifier (GNPA_t),0.968
+2017,2017,57,35,XGBoost Regime B (+GNPA_t),0.975
+2017,2017,57,35,XGBoost Regime A (No GNPA_t),0.864
+2017,2017,57,35,Logit Regime A (No GNPA_t),0.914
+2018,2018,52,30,Naive Classifier (GNPA_t),0.962
+2018,2018,52,30,XGBoost Regime B (+GNPA_t),0.971
+2018,2018,52,30,XGBoost Regime A (No GNPA_t),0.873
+2018,2018,52,30,Logit Regime A (No GNPA_t),0.845
+2019,2019,53,28,Naive Classifier (GNPA_t),0.971
+2019,2019,53,28,XGBoost Regime B (+GNPA_t),0.977
+2019,2019,53,28,XGBoost Regime A (No GNPA_t),0.879
+2019,2019,53,28,Logit Regime A (No GNPA_t),0.833
+2020,2020,43,23,Naive Classifier (GNPA_t),0.904
+2020,2020,43,23,XGBoost Regime B (+GNPA_t),0.933
+2020,2020,43,23,XGBoost Regime A (No GNPA_t),0.863
+2020,2020,43,23,Logit Regime A (No GNPA_t),0.822
+2021,2021,49,19,Naive Classifier (GNPA_t),0.916
+2021,2021,49,19,XGBoost Regime B (+GNPA_t),0.905
+2021,2021,49,19,XGBoost Regime A (No GNPA_t),0.788
+2021,2021,49,19,Logit Regime A (No GNPA_t),0.725
+2022,2022,51,12,Naive Classifier (GNPA_t),0.938
+2022,2022,51,12,XGBoost Regime B (+GNPA_t),0.925
+2022,2022,51,12,XGBoost Regime A (No GNPA_t),0.667
+2022,2022,51,12,Logit Regime A (No GNPA_t),0.665
+2023,2023,54,4,Naive Classifier (GNPA_t),1.0
+2023,2023,54,4,XGBoost Regime B (+GNPA_t),1.0
+2023,2023,54,4,XGBoost Regime A (No GNPA_t),0.79
+2023,2023,54,4,Logit Regime A (No GNPA_t),0.485
+2024,2024,51,6,Naive Classifier (GNPA_t),0.815
+2024,2024,51,6,XGBoost Regime B (+GNPA_t),0.789
+2024,2024,51,6,XGBoost Regime A (No GNPA_t),0.789
+2024,2024,51,6,Logit Regime A (No GNPA_t),0.419

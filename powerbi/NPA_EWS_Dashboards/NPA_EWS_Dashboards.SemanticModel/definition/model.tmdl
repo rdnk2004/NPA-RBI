@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ['pbi_bank_panel', 'pbi_validation_benchmarks', 'pbi_rolling_auc', 'pbi_shap_and_drivers', 'pbi_stress_scenarios', 'pbi_capital_depletion_2024']
+
+ref table pbi_bank_panel
+ref table pbi_validation_benchmarks
+ref table pbi_rolling_auc
+ref table pbi_shap_and_drivers
+ref table pbi_stress_scenarios
+ref table pbi_capital_depletion_2024
+
+ref cultureInfo en-US
+
